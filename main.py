@@ -1,3 +1,4 @@
+import random
 import sys
 
 rows = 0
@@ -31,6 +32,44 @@ def input_size():
         print("Ошибка: введите корректные целые числа.")
 
 
+def create_array():
+    global rows, cols, matrix
+    if rows <= 0 or cols <= 0:
+        print("\nСначала задайте размер массива (пункт 1)!")
+        return
+
+    while True:
+        print("\nСоздание массива:")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        choice = input("Ваш выбор: ").strip()
+
+        if choice == "1":
+            new_matrix = []
+            print(f"Введите элементы матрицы ({rows}x{cols}):")
+            try:
+                for i in range(rows):
+                    row = []
+                    for j in range(cols):
+                        val = int(input(f"Элемент [{i}][{j}]: "))
+                        row.append(val)
+                    new_matrix.append(row)
+                matrix = new_matrix
+                print("Массив создан")
+                break
+            except ValueError:
+                print("Ошибка: введено не целое число. Заполнение прервано.")
+        elif choice == "2":
+            matrix = [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
+            print("Массив создан (заполнен случайными числами от 0 до 100)")
+            break
+        elif choice == "3":
+            break
+        else:
+            print("Некорректный выбор. Попробуйте снова.")
+
+
 def show_matrix():
     global matrix
     if matrix is None:
@@ -48,7 +87,7 @@ def main():
         if choice == "1":
             input_size()
         elif choice == "2":
-            print("\nФункционал создания массива находится в разработке.")
+            create_array()
         elif choice == "3":
             show_matrix()
         elif choice == "4":
