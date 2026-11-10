@@ -96,6 +96,22 @@ def func_3_negative_indices():
         print("В массиве нет отрицательных элементов.")
 
 
+def func_5_multiples_of_5():
+    global matrix
+    if matrix is None:
+        print("\nМассив еще не создан!")
+        return
+    print("\nФункция 5: Элементы, кратные 5, и их индексы")
+    found = False
+    for i in range(len(matrix)):
+        for j in range(len(matrix[0])):
+            if matrix[i][j] % 5 == 0:
+                print(f"Элемент {matrix[i][j]} кратен 5: строка {i}, столбец {j}")
+                found = True
+    if not found:
+        print("Элементов, кратных 5, не найдено.")
+
+
 def execute_functions():
     global matrix
     if matrix is None:
@@ -105,11 +121,14 @@ def execute_functions():
     while True:
         print("\nВыполнение функций")
         print("1. Функция 3: Индексы отрицательных элементов")
+        print("2. Функция 5: Элементы, кратные 5")
         print("0. Назад")
         choice = input("Выберите функцию: ").strip()
 
         if choice == "1":
             func_3_negative_indices()
+        elif choice == "2":
+            func_5_multiples_of_5()
         elif choice == "0":
             break
         else:
