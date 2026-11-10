@@ -129,6 +129,23 @@ def func_6_sums_rows_cols():
         print(f"Столбец {j}: {col_sum}")
 
 
+def func_22_even_sum():
+    global matrix
+    if matrix is None:
+        print("\nМассив еще не создан!")
+        return
+    print("\nФункция 22: Сумма четных элементов массива")
+    even_sum = 0
+    even_count = 0
+    for row in matrix:
+        for val in row:
+            if val % 2 == 0:
+                even_sum += val
+                even_count += 1
+    print(f"Количество четных элементов: {even_count}")
+    print(f"Сумма четных элементов: {even_sum}")
+
+
 def execute_functions():
     global matrix
     if matrix is None:
@@ -140,6 +157,7 @@ def execute_functions():
         print("1. Функция 3: Индексы отрицательных элементов")
         print("2. Функция 5: Элементы, кратные 5")
         print("3. Функция 6: Суммы строк и столбцов")
+        print("4. Функция 22: Сумма четных элементов")
         print("0. Назад")
         choice = input("Выберите функцию: ").strip()
 
@@ -149,6 +167,8 @@ def execute_functions():
             func_5_multiples_of_5()
         elif choice == "3":
             func_6_sums_rows_cols()
+        elif choice == "4":
+            func_22_even_sum()
         elif choice == "0":
             break
         else:
