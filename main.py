@@ -112,6 +112,23 @@ def func_5_multiples_of_5():
         print("Элементов, кратных 5, не найдено.")
 
 
+def func_6_sums_rows_cols():
+    global matrix
+    if matrix is None:
+        print("\nМассив еще не создан!")
+        return
+    print("\nФункция 6: Суммы строк и столбцов")
+    print("Суммы строк:")
+    for i in range(len(matrix)):
+        row_sum = sum(matrix[i])
+        print(f"Строка {i}: {row_sum}")
+
+    print("Суммы столбцов:")
+    for j in range(len(matrix[0])):
+        col_sum = sum(matrix[i][j] for i in range(len(matrix)))
+        print(f"Столбец {j}: {col_sum}")
+
+
 def execute_functions():
     global matrix
     if matrix is None:
@@ -122,6 +139,7 @@ def execute_functions():
         print("\nВыполнение функций")
         print("1. Функция 3: Индексы отрицательных элементов")
         print("2. Функция 5: Элементы, кратные 5")
+        print("3. Функция 6: Суммы строк и столбцов")
         print("0. Назад")
         choice = input("Выберите функцию: ").strip()
 
@@ -129,6 +147,8 @@ def execute_functions():
             func_3_negative_indices()
         elif choice == "2":
             func_5_multiples_of_5()
+        elif choice == "3":
+            func_6_sums_rows_cols()
         elif choice == "0":
             break
         else:
