@@ -146,6 +146,25 @@ def func_22_even_sum():
     print(f"Сумма четных элементов: {even_sum}")
 
 
+def func_15_subtract_last_row():
+    global matrix
+    if matrix is None:
+        print("\nМассив еще не создан!")
+        return
+    if len(matrix) < 2:
+        print("\nДля выполнения функции требуется как минимум 2 строки!")
+        return
+    print("\nФункция 15: Поэлементное вычитание последней строки из всех строк, кроме последней")
+    last_row = matrix[-1]
+    print(f"Последняя строка (вычитаемое): {last_row}")
+    for i in range(len(matrix) - 1):
+        for j in range(len(matrix[0])):
+            matrix[i][j] -= last_row[j]
+    print("Результат операции (обновленный массив):")
+    for row in matrix:
+        print(row)
+
+
 def execute_functions():
     global matrix
     if matrix is None:
@@ -158,6 +177,7 @@ def execute_functions():
         print("2. Функция 5: Элементы, кратные 5")
         print("3. Функция 6: Суммы строк и столбцов")
         print("4. Функция 22: Сумма четных элементов")
+        print("5. Функция 15: Вычитание последней строки")
         print("0. Назад")
         choice = input("Выберите функцию: ").strip()
 
@@ -169,6 +189,8 @@ def execute_functions():
             func_6_sums_rows_cols()
         elif choice == "4":
             func_22_even_sum()
+        elif choice == "5":
+            func_15_subtract_last_row()
         elif choice == "0":
             break
         else:
