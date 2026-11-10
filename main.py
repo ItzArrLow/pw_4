@@ -80,6 +80,42 @@ def show_matrix():
         print(row)
 
 
+def func_3_negative_indices():
+    global matrix
+    if matrix is None:
+        print("\nМассив еще не создан!")
+        return
+    print("\nФункция 3: Индексы отрицательных элементов")
+    found = False
+    for i in range(len(matrix)):
+        for j in range(len(matrix[0])):
+            if matrix[i][j] < 0:
+                print(f"Отрицательный элемент {matrix[i][j]} находится в строке {i}, столбце {j}")
+                found = True
+    if not found:
+        print("В массиве нет отрицательных элементов.")
+
+
+def execute_functions():
+    global matrix
+    if matrix is None:
+        print("\nМассив еще не создан! Сначала создайте массив.")
+        return
+
+    while True:
+        print("\nВыполнение функций")
+        print("1. Функция 3: Индексы отрицательных элементов")
+        print("0. Назад")
+        choice = input("Выберите функцию: ").strip()
+
+        if choice == "1":
+            func_3_negative_indices()
+        elif choice == "0":
+            break
+        else:
+            print("Некорректный выбор. Попробуйте снова.")
+
+
 def main():
     while True:
         print_main_menu()
@@ -91,7 +127,7 @@ def main():
         elif choice == "3":
             show_matrix()
         elif choice == "4":
-            print("\nФункционал выполнения функций находится в разработке.")
+            execute_functions()
         elif choice == "5":
             print("\nВыход из программы.")
             break
